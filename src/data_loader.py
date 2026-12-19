@@ -1,7 +1,6 @@
 from pathlib import Path
 from typing import Tuple
 import pandas as pd
-from scipy.io import arff
 
 
 SUPPORTED_EXTENSIONS = {".csv", ".xlsx", ".xls"}
@@ -11,8 +10,11 @@ def load_ckd_arff(path: str | Path) -> pd.DataFrame:
     path = Path(path)
     if not path.exists():
         raise FileNotFoundError(f"CKD ARFF file not found: {path}")
+    # for the names of the columns
     attributes = []
+    # the rows in the data
     data_rows = []
+    # are we reach the data part or not
     in_data = False
     with path.open("r", encoding="utf-8", errors="replace") as handle:
         for raw_line in handle:
