@@ -1,0 +1,156 @@
+{
+  "project": "Chronic Kidney Disease Prediction and Interactive Data Analysis",
+  "algorithm": "Logistic Regression",
+  "best_model": "Logistic Regression",
+  "target": "class",
+  "target_classes": [
+    "CKD",
+    "Not CKD"
+  ],
+  "feature_columns": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "numerical_features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc"
+  ],
+  "categorical_features": [
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "training_dataset": "data/processed/cleaned_ckd.csv",
+  "dataset_rows": 397,
+  "dataset_columns": 25,
+  "dataset_features": 24,
+  "final_training_rows": 397,
+  "random_seed": 42,
+  "missing_value_strategy": {
+    "numerical": "median",
+    "categorical": "most_frequent"
+  },
+  "evaluation": {
+    "method": "nested_stratified_cross_validation",
+    "outer_folds": 5,
+    "inner_folds": 5,
+    "outer_shuffle": true,
+    "inner_shuffle": true,
+    "selection_metric_primary": "CKD recall",
+    "selection_metric_secondary": "macro F1",
+    "selection_tie_breaker": "accuracy",
+    "outer_evaluation_is_model_comparison": false,
+    "fixed_algorithm_outer_comparison": true,
+    "final_algorithm_selection": "5-fold inner CV on complete available dataset"
+  },
+  "nested_cv_metrics": {
+    "model": "Nested model-selection procedure",
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "precision_mean": 1.0,
+    "precision_std": 0.0,
+    "recall_mean": 1.0,
+    "recall_std": 0.0,
+    "f1_mean": 1.0,
+    "f1_std": 0.0,
+    "macro_f1_mean": 1.0,
+    "macro_f1_std": 0.0,
+    "roc_auc_mean": 1.0,
+    "roc_auc_std": 0.0
+  },
+  "nested_cv_fold_selections": [
+    {
+      "fold": 1,
+      "selected_model": "SVM"
+    },
+    {
+      "fold": 2,
+      "selected_model": "Logistic Regression"
+    },
+    {
+      "fold": 3,
+      "selected_model": "Logistic Regression"
+    },
+    {
+      "fold": 4,
+      "selected_model": "SVM"
+    },
+    {
+      "fold": 5,
+      "selected_model": "Logistic Regression"
+    }
+  ],
+  "nested_cv_selection_frequency": {
+    "Logistic Regression": 3,
+    "Decision Tree": 0,
+    "Random Forest": 0,
+    "KNN": 0,
+    "SVM": 2,
+    "Gradient Boosting": 0
+  },
+  "fixed_model_comparison_report": "reports/model_comparison.csv",
+  "nested_cv_selection_report": "reports/nested_cv_selection_results.csv",
+  "full_dataset_inner_cv_metrics": {
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "precision_mean": 1.0,
+    "precision_std": 0.0,
+    "recall_mean": 1.0,
+    "recall_std": 0.0,
+    "f1_mean": 1.0,
+    "f1_std": 0.0,
+    "macro_f1_mean": 1.0,
+    "macro_f1_std": 0.0
+  },
+  "historical_holdout": {
+    "status": "Historical comparison only; not an unbiased final performance estimate",
+    "split": "80/20 stratified, seed 42",
+    "train_rows": 317,
+    "test_rows": 80,
+    "used_for_final_model_selection": false
+  },
+  "historical_holdout_report": "reports/historical_holdout_results.csv",
+  "training_date": "2026-12-19T13:37:41.669012+00:00",
+  "disclaimer": "Educational use only. This is not a medical diagnosis."
+}
